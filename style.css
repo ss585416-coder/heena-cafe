@@ -1,0 +1,37 @@
+let cart = [];
+
+function addToCart(item, price){
+  cart.push({item, price});
+  displayCart();
+}
+
+function displayCart(){
+
+  let cartItems = document.getElementById('cart-items');
+  cartItems.innerHTML = '';
+
+  let total = 0;
+
+  cart.forEach((product,index)=>{
+
+    total += product.price;
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <span>${product.item}</span>
+        <span>₹${product.price}</span>
+      </div>
+    `;
+  });
+
+  let paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+  if(paymentMethod === 'COD'){
+    total += 20;
+  }
+
+  document.getElementById('total').innerText = `Total: ₹${total}`;
+}
+
+let paymentOptions = document.querySelectorAll('input[name="payment"]');
+}
